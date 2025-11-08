@@ -1,0 +1,162 @@
+
+/**
+ * @file Firestore Security Rules for CardFusion Arena.
+ *
+ * @corePhilosophy This ruleset enforces a strict user-ownership model for player profiles, stats, avatars, cards, and objects.
+ *   Card pack information is publicly readable.
+ *
+ * @dataStructure
+ *   - /users/{userId}: Player profile information, accessible only by the user with the matching userId.
+ *   - /player_stats/{userId}: Player stats, accessible only by the user with the matching userId.
+ *   - /users/{userId}/avatar/{avatarId}: Player's avatar, accessible only by the user with the matching userId. The {avatarId} is fixed as "current".
+ *   - /users/{userId}/cards/{cardId}: Cards owned by a player, accessible only by the user with the matching userId.
+ *   - /users/{userId}/decks/{deckId}: Decks created by a player, accessible only by the user with the matching userId.
+ *   - /users/{userId}/objects/{objectId}: Objects owned by a player, accessible only by the user with the matching userId.
+ *   - /card_packs/{cardPackId}: Information about available card packs; publicly readable.
+ *
+ * @keySecurityDecisions
+ *   - Listing of `/users` collection is denied to prevent data leaks.
+ *   - All player-specific data is secured using the `isOwner(userId)` helper function, ensuring that only the authenticated user can access their own data.
+ *   - Card pack data is publicly readable to allow all users to view available packs.
+ *
+ * @denormalizationForAuthorization N/A - The current data model avoids the need for denormalization. All ownership checks can be performed directly on the documents being secured.
+ * @structuralSegregation Private user data is stored under the `/users/{userId}` path, while public card pack data resides in the top-level `/card_packs` collection.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Prevents listing all user documents.
+     * @path /users
+     * @allow None - Listing is not permitted.
+     * @deny (list) Any attempt to list user documents.
+     * @principle Denies listing of user profiles for privacy.
+     */
+    match /users {
+        allow get: if false;
+        allow list: if false;
+        allow create: if false;
+        allow update: if false;
+        allow delete: if false;
+    }
+
+    /**
+     * @description Allows a user to read and write their own profile data.
+     * @path /users/{userId}
+     * @allow (get, create, update, delete) Authenticated user with UID matching {userId}.
+     * @deny (get, create, update, delete) Authenticated user with UID not matching {userId}.
+     * @principle Enforces document ownership for writes.
+     */
+    match /users/{userId} {
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if false;
+      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isSignedIn() && isOwner(userId) && resource.data.id == userId;
+      allow delete: if isSignedIn() && isExistingOwner(userId);
+    }
+
+    /**
+     * @description Allows a user to read and write their own player stats.
+     * @path /player_stats/{userId}
+     * @allow (get, create, update, delete) Authenticated user with UID matching {userId}.
+     * @deny (get, create, update, delete) Authenticated user with UID not matching {userId}.
+     * @principle Enforces document ownership for writes.
+     */
+    match /player_stats/{userId} {
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if false;
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isOwner(userId);
+      allow delete: if isSignedIn() && isExistingOwner(userId);
+    }
+
+    /**
+     * @description Allows a user to read and write their own avatar data.
+     * @path /users/{userId}/avatar/{avatarId}
+     * @allow (get, create, update, delete) Authenticated user with UID matching {userId}.
+     * @deny (get, create, update, delete) Authenticated user with UID not matching {userId}.
+     * @principle Enforces document ownership for writes.
+     */
+    match /users/{userId}/avatar/{avatarId} {
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if false;
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isOwner(userId);
+      allow delete: if isSignedIn() && isExistingOwner(userId);
+    }
+
+    /**
+     * @description Allows a user to read and write their own card data.
+     * @path /users/{userId}/cards/{cardId}
+     * @allow (get, create, update, delete) Authenticated user with UID matching {userId}.
+     * @deny (get, create, update, delete) Authenticated user with UID not matching {userId}.
+     * @principle Enforces document ownership for writes.
+     */
+    match /users/{userId}/cards/{cardId} {
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isOwner(userId);
+      allow delete: if isSignedIn() && isExistingOwner(userId);
+    }
+
+    /**
+     * @description Allows a user to manage their own decks.
+     * @path /users/{userId}/decks/{deckId}
+     * @allow (list, create, update, delete) Authenticated user with UID matching {userId}.
+     * @deny (list, create, update, delete) Authenticated user with UID not matching {userId}.
+     * @principle Enforces document ownership for all deck operations.
+     */
+    match /users/{userId}/decks/{deckId} {
+      allow list, get: if isSignedIn() && isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.name is string && request.resource.data.cardIds is list;
+      allow update: if isSignedIn() && isOwner(userId);
+      allow delete: if isSignedIn() && isExistingOwner(userId);
+    }
+
+    /**
+     * @description Allows a user to read and write their own object data.
+     * @path /users/{userId}/objects/{objectId}
+     * @allow (get, create, update, delete) Authenticated user with UID matching {userId}.
+     * @deny (get, create, update, delete) Authenticated user with UID not matching {userId}.
+     * @principle Enforces document ownership for writes.
+     */
+    match /users/{userId}/objects/{objectId} {
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isOwner(userId);
+      allow delete: if isSignedIn() && isExistingOwner(userId);
+    }
+
+    /**
+     * @description Allows anyone to read card pack information.
+     * @path /card_packs/{cardPackId}
+     * @allow (get, list) Any user, authenticated or not.
+     * @deny (create, update, delete) Any user - only admins can modify card packs.
+     * @principle Publicly readable data with restricted write access.
+     */
+    match /card_packs/{cardPackId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    function isExistingOwner(userId) {
+        return isSignedIn() && isOwner(userId) && resource != null;
+    }
+  }
+}
+
+    

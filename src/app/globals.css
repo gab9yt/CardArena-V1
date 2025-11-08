@@ -1,0 +1,286 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 224 71% 4%;
+    --foreground: 0 0% 13%;
+    --card: 221 39% 11%;
+    --card-foreground: 210 20% 98%;
+    --popover: 224 71% 4%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 349 89% 51%;
+    --primary-foreground: 355.7 100% 97.3%;
+    --secondary: 215 28% 17%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 215 28% 17%;
+    --muted-foreground: 217.9 10.6% 64.9%;
+    --accent: 215 28% 17%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 28% 17%;
+    --input: 215 28% 17%;
+    --ring: 349 89% 51%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 224 71% 4%;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-primary: 349 89% 51%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 220 30% 18%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 220 30% 15%;
+    --sidebar-ring: 349 89% 51%;
+  }
+
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 210 20% 98%;
+    --card: 221 39% 11%;
+    --card-foreground: 210 20% 98%;
+    --popover: 224 71% 4%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 349 89% 51%;
+    --primary-foreground: 355.7 100% 97.3%;
+    --secondary: 215 28% 17%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 215 28% 17%;
+    --muted-foreground: 217.9 10.6% 64.9%;
+    --accent: 215 28% 17%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 28% 17%;
+    --input: 215 28% 17%;
+    --ring: 349 89% 51%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 224 71% 4%;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-primary: 349 89% 51%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 220 30% 18%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 220 30% 15%;
+    --sidebar-ring: 349 89% 51%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* From Uiverse.io by reglobby */
+  .user-profile {
+    width: 100%;
+    max-width: 250px; /* Adjust as needed */
+    height: auto;
+    padding: 2px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    background: linear-gradient(
+      to bottom right,
+      #2e8eff 0%,
+      rgba(46, 142, 255, 0) 30%
+    );
+    background-color: rgba(46, 142, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .user-profile:hover,
+  .user-profile:focus {
+    background-color: rgba(46, 142, 255, 0.7);
+    box-shadow: 0 0 10px rgba(46, 142, 255, 0.5);
+    outline: none;
+  }
+
+  .user-profile-inner {
+    width: 100%;
+    height: auto;
+    padding: 8px 12px;
+    border-radius: 13px;
+    background-color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .user-profile-inner .avatar {
+    width: 27px;
+    height: 27px;
+  }
+
+
+  /* From Uiverse.io by JkHuger */ 
+  .rainbow-hover {
+    font-size: 14px; /* text-sm */
+    font-weight: 500; /* font-medium */
+    color: #ff7576;
+    background-color: #2B3044;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 10px 16px;
+    position: relative;
+    line-height: 20px;
+    border-radius: 0.375rem; /* rounded-md */
+    box-shadow: 0px 1px 2px #2B3044,
+      0px 4px 16px #2B3044;
+    transform-style: preserve-3d;
+    transform: scale(var(--s, 1)) perspective(600px)
+      rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    perspective: 600px;
+    transition: transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* gap-2 */
+  }
+
+  .sp {
+    background: linear-gradient(
+        90deg,
+        #866ee7,
+        #ea60da,
+        #ed8f57,
+        #fbd41d,
+        #2cca91
+      );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+    display: block;
+  }
+
+  .rainbow-hover:active {
+    transition: 0.3s;
+    transform: scale(0.93);
+  }
+
+  .rainbow-hover:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  /* From Uiverse.io by om_6153 */ 
+  .loader {
+    width: 50px;
+    aspect-ratio: 1;
+    display: grid;
+  }
+  .loader:before,
+  .loader:after {
+    content: "";
+    grid-area: 1/1;
+    margin: 0 0 15px 15px;
+    --c: #0000 calc(100% / 3), hsl(var(--primary)) 0 calc(2 * 100% / 3), #0000 0;
+    --c1: linear-gradient(90deg, var(--c));
+    --c2: linear-gradient(0deg, var(--c));
+    background: var(--c1), var(--c2), var(--c1), var(--c2);
+    background-size:
+      300% 4px,
+      4px 300%;
+    background-repeat: no-repeat;
+    animation: l12 1s infinite linear;
+  }
+  .loader:after {
+    margin: 15px 15px 0 0;
+    transform: scale(-1, -1);
+  }
+  @keyframes l12 {
+    0% {
+      background-position:
+        50% 0,
+        100% 100%,
+        0 100%,
+        0 0;
+    }
+    25% {
+      background-position:
+        0 0,
+        100% 50%,
+        0 100%,
+        0 0;
+    }
+    50% {
+      background-position:
+        0 0,
+        100% 0,
+        50% 100%,
+        0 0;
+    }
+    75% {
+      background-position:
+        0 0,
+        100% 0,
+        100% 100%,
+        0 50%;
+    }
+    75.01% {
+      background-position:
+        100% 0,
+        100% 0,
+        100% 100%,
+        0 50%;
+    }
+    100% {
+      background-position:
+        50% 0,
+        100% 0,
+        100% 100%,
+        0 100%;
+    }
+  }
+
+  /* From Uiverse.io by thomas-m-njuguna - Settings Button */
+  .settings-button-container .button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.2s ease;
+  }
+
+  .settings-button-container .settings-btn {
+    display: block;
+    transition: transform 0.4s ease-in;
+  }
+
+  .settings-button-container .button:hover .settings-btn {
+    transform: rotate(60deg);
+  }
+
+  .settings-button-container .button:active .settings-btn {
+    animation: rot 1s linear infinite;
+  }
+
+  @keyframes rot {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PlayerProfile",
+      "type": "object",
+      "description": "Represents a player's core profile in the CardFusion Arena game.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the player profile."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the player.",
+          "format": "email"
+        },
+        "pseudo": {
+          "type": "string",
+          "description": "The player's unique username."
+        }
+      },
+      "required": [
+        "id",
+        "email"
+      ]
+    },
+    "PlayerStats": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PlayerStats",
+      "type": "object",
+      "description": "Represents a player's game-related stats like XP and mana.",
+      "properties": {
+        "level": {
+          "type": "number",
+          "description": "Player's current level."
+        },
+        "xp": {
+          "type": "number",
+          "description": "Experience points of the player."
+        },
+        "mana": {
+          "type": "number",
+          "description": "Mana resource of the player."
+        },
+        "coins": {
+          "type": "number",
+          "description": "In-game currency of the player."
+        }
+      }
+    },
+    "Avatar": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Avatar",
+      "type": "object",
+      "description": "Represents a customizable 2D avatar for a player.",
+      "properties": {
+        "skinId": {
+          "type": "string",
+          "description": "The ID of the selected skin from placeholder-images.json."
+        },
+        "customAvatarUrl": {
+          "type": "string",
+          "description": "URL for a custom user-provided avatar image."
+        }
+      }
+    },
+    "Card": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Card",
+      "type": "object",
+      "description": "Represents a card in the game.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the card."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the card."
+        },
+        "cardType": {
+          "type": "string",
+          "description": "Type of the card (e.g., combat, special, character)."
+        },
+        "attack": {
+          "type": "number",
+          "description": "Attack value of the card (if applicable)."
+        },
+        "defense": {
+          "type": "number",
+          "description": "Defense value of the card (if applicable)."
+        },
+        "specialEffect": {
+          "type": "string",
+          "description": "Special effect of the card (if applicable)."
+        },
+        "imageId": {
+          "type": "string",
+          "description": "ID of the placeholder image for the card."
+        },
+        "isFavorite": {
+            "type": "boolean",
+            "description": "Whether the card is marked as a favorite by the player."
+        }
+      },
+      "required": [
+        "id",
+        "cardType"
+      ]
+    },
+    "Deck": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Deck",
+      "type": "object",
+      "description": "Represents a player-created deck of cards.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the deck."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the deck."
+        },
+        "cardIds": {
+          "type": "array",
+          "description": "An array of card IDs that make up the deck.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the deck was created."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "cardIds"
+      ]
+    },
+    "GameObject": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Object",
+      "type": "object",
+      "description": "Represents an object in the game (like crafting materials).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the object."
+        },
+        "objectType": {
+          "type": "string",
+          "description": "Type of the object."
+        },
+        "bonus": {
+          "type": "string",
+          "description": "Bonus provided by the object."
+        }
+      },
+      "required": [
+        "id",
+        "objectType"
+      ]
+    },
+    "CardPack": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CardPack",
+      "type": "object",
+      "description": "Represents a pack of cards a player can receive.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the card pack."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the card pack."
+        },
+        "price": {
+          "type": "string",
+          "description": "Price of the card pack."
+        },
+        "imageId": {
+          "type": "string",
+          "description": "ID of the placeholder image for the card pack."
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "PlayerProfile",
+          "schema": {
+            "$ref": "#/backend/entities/PlayerProfile"
+          },
+          "description": "Stores core player profile information. Accessible only by the user with the matching userId."
+        }
+      },
+       {
+        "path": "/player_stats/{userId}",
+        "definition": {
+          "entityName": "PlayerStats",
+          "schema": {
+            "$ref": "#/backend/entities/PlayerStats"
+          },
+          "description": "Stores player game statistics like mana and XP. Accessible only by the user with the matching userId."
+        }
+      },
+      {
+        "path": "/users/{userId}/avatar/{avatarId}",
+        "definition": {
+          "entityName": "Avatar",
+          "schema": {
+            "$ref": "#/backend/entities/Avatar"
+          },
+          "description": "Stores the 2D avatar customization data for each player. Accessible only by the user with the matching userId. We use a fixed document ID 'current' for the avatarId."
+        }
+      },
+      {
+        "path": "/users/{userId}/cards/{cardId}",
+        "definition": {
+          "entityName": "Card",
+          "schema": {
+            "$ref": "#/backend/entities/Card"
+          },
+          "description": "Stores the cards owned by a player. Accessible only by the user with the matching userId."
+        }
+      },
+      {
+        "path": "/users/{userId}/decks/{deckId}",
+        "definition": {
+          "entityName": "Deck",
+          "schema": {
+            "$ref": "#/backend/entities/Deck"
+          },
+          "description": "Stores the decks created by a player. Accessible only by the user with the matching userId."
+        }
+      },
+      {
+        "path": "/users/{userId}/objects/{objectId}",
+        "definition": {
+          "entityName": "GameObject",
+          "schema": {
+            "$ref": "#/backend/entities/GameObject"
+          },
+          "description": "Stores the objects (like crafting materials) owned by a player. Accessible only by the user with the matching userId."
+        }
+      },
+      {
+        "path": "/card_packs/{cardPackId}",
+        "definition": {
+          "entityName": "CardPack",
+          "schema": {
+            "$ref": "#/backend/entities/CardPack"
+          },
+          "description": "Stores information about available card packs. Publicly readable."
+        }
+      }
+    ]
+  }
+}
+
+    

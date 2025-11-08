@@ -1,0 +1,94 @@
+{
+  "placeholderImages": [
+    {
+      "id": "skin-default",
+      "description": "Default player avatar",
+      "imageUrl": "https://i.pinimg.com/736x/3c/fa/36/3cfa36141945e396d9909288205c8755.jpg",
+      "imageHint": "fantasy warrior"
+    },
+    {
+      "id": "skin-1",
+      "description": "Female warrior avatar",
+      "imageUrl": "https://i.pinimg.com/736x/7b/bf/ee/7bbfee1f9ef36762eb90e7805077060c.jpg",
+      "imageHint": "female warrior"
+    },
+    {
+      "id": "skin-2",
+      "description": "Male warrior with sword avatar",
+      "imageUrl": "https://i.pinimg.com/1200x/29/91/c0/2991c0477eeaf4190c4027c9472b3d7b.jpg",
+      "imageHint": "male warrior sword"
+    },
+    {
+      "id": "skin-3",
+      "description": "Armored knight avatar",
+      "imageUrl": "https://i.pinimg.com/1200x/4a/8a/1e/4a8a1e4b7840917da96bee6061af9c35.jpg",
+      "imageHint": "armored knight"
+    },
+    {
+      "id": "skin-4",
+      "description": "Mage with staff avatar",
+      "imageUrl": "https://i.pinimg.com/736x/c8/bb/2f/c8bb2feaf634c1967954cd9b8dcf55a7.jpg",
+      "imageHint": "mage staff"
+    },
+    {
+      "id": "skin-5",
+      "description": "Dark warrior avatar",
+      "imageUrl": "https://i.pinimg.com/736x/d4/da/21/d4da218e178a7218ccb9acbb31cb1168.jpg",
+      "imageHint": "dark warrior"
+    },
+    {
+      "id": "character-jungle-warrior",
+      "description": "Jungle Warrior Card",
+      "imageUrl": "/cards/JungleWarrior.png",
+      "imageHint": "jungle warrior"
+    },
+    {
+      "id": "character-sand-wizard",
+      "description": "Sand Wizard Card",
+      "imageUrl": "/cards/SandWizard.png",
+      "imageHint": "sand wizard"
+    },
+    {
+      "id": "character-deep-sea-crab",
+      "description": "Deep-Sea Crab Card",
+      "imageUrl": "/cards/Deep-SeaCrab.png",
+      "imageHint": "deep sea crab"
+    },
+    {
+      "id": "character-celestial-harpy",
+      "description": "Celestial Harpy Card",
+      "imageUrl": "/cards/CelestialHarpy.png",
+      "imageHint": "celestial harpy"
+    },
+    {
+      "id": "card-pack-1",
+      "description": "A pack of cards",
+      "imageUrl": "https://images.unsplash.com/photo-1583078415880-ada7e5ba9b18?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjYXJkJTIwcGFja3xlbnwwfHx8fDE3NjEyNTU5MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "card pack"
+    },
+    {
+      "id": "card-pack-2",
+      "description": "A rare pack of cards",
+      "imageUrl": "https://images.unsplash.com/photo-1672759043238-66899aeaf2ca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyYXJlJTIwY2FyZCUyMHBhY2t8ZW58MHx8fHwxNzYxMjU1OTIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rare card pack"
+    },
+    {
+      "id": "card-pack-3",
+      "description": "A magical pack of cards",
+      "imageUrl": "https://images.unsplash.com/photo-1617004165089-89fd1842a805?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtYWdpYyUyMGNhcmQlMjBwYWNrfGVufDB8fHx8MTc2MTI1NTkyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "magic card pack"
+    },
+    {
+      "id": "card-back",
+      "description": "The back of a card",
+      "imageUrl": "https://images.unsplash.com/photo-1600373633615-9b045feaa299?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjYXJkJTIwYmFja3xlbnwwfHx8fDE3NjEyMTE1OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "card back"
+    },
+    {
+      "id": "card-back-reward",
+      "description": "The back of a card for rewards",
+      "imageUrl": "https://i.pinimg.com/736x/8e/18/88/8e1888433d7b88496739603e91122a2c.jpg",
+      "imageHint": "fantasy card back"
+    }
+  ]
+}
